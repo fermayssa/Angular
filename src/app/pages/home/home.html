@@ -1,61 +1,36 @@
-<div class="py-2">
-  <h1 class="h3 mb-4">Événements à venir</h1>
-
-  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-
-    <!-- Carte 1 -->
-    <div class="col">
-      <div class="card h-100 shadow-sm">
-        <img src="https://picsum.photos/400/250?random=1" class="card-img-top" alt="Concert de jazz">
-        <div class="card-body">
-          <h5 class="card-title">Concert de jazz</h5>
-          <h6 class="card-subtitle mb-2 text-body-secondary">Avenue Habib Bourguiba, Tunis</h6>
-          <p class="card-text">
-            Une soirée musicale en plein centre-ville avec des artistes locaux et internationaux.
-          </p>
-        </div>
-        <div class="card-footer d-flex justify-content-between align-items-center">
-          <small class="text-body-secondary">25 novembre 2026</small>
-          <span class="badge text-bg-success">12 places disponibles</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Carte 2 -->
-    <div class="col">
-      <div class="card h-100 shadow-sm">
-        <img src="https://picsum.photos/400/250?random=2" class="card-img-top" alt="Exposition d'art">
-        <div class="card-body">
-          <h5 class="card-title">Exposition d'art</h5>
-          <h6 class="card-subtitle mb-2 text-body-secondary">La Marsa, Tunis</h6>
-          <p class="card-text">
-            Découvrez les œuvres de jeunes artistes tunisiens à travers des peintures et des sculptures.
-          </p>
-        </div>
-        <div class="card-footer d-flex justify-content-between align-items-center">
-          <small class="text-body-secondary">2 décembre 2026</small>
-          <span class="badge text-bg-warning">3 places disponibles</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Carte 3 -->
-    <div class="col">
-      <div class="card h-100 shadow-sm">
-        <img src="https://picsum.photos/400/250?random=3" class="card-img-top" alt="Atelier de cuisine">
-        <div class="card-body">
-          <h5 class="card-title">Atelier de cuisine</h5>
-          <h6 class="card-subtitle mb-2 text-body-secondary">Sidi Bou Said, Tunis</h6>
-          <p class="card-text">
-            Apprenez à préparer des plats traditionnels avec un chef professionnel.
-          </p>
-        </div>
-        <div class="card-footer d-flex justify-content-between align-items-center">
-          <small class="text-body-secondary">10 décembre 2026</small>
-          <span class="badge text-bg-danger">Complet</span>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</div>
+<form>
+  <!--2 way data Binding-->
+  <input type="text" name="title" class="form-control"
+         placeholder="search by title" [(ngModel)]="searchTitle">
+</form>
+<h1>{{searchTitle}}</h1>
+<table class="table">
+  <tr>
+    <th>id</th>
+    <th>title</th>
+    <th>date</th>
+    <th>address</th>
+    <th>Available places</th>
+    <th>Participate</th></tr>
+  <!--boucle For-->
+  @for (conference of listConferences; track conference.id)
+  {
+    @if (conference.title==searchTitle || searchTitle==null){
+      <tr>
+        <td>{{conference.id}}</td>
+        <td>{{conference.title | uppercase}}</td>
+        <td>{{conference.date}}</td>
+        <td>{{conference.address}}</td>
+        <td>{{conference.nbr_Max-conference.nbr_Participation}}</td>
+        <td>
+          <!--2-Property Binding: [Property]="variable"-->
+          <!--3-Event Binding: (event)=action()-->
+          <button class="btn btn-sm btn-success"
+                  [hidden]="!(conference.nbr_Max-conference.nbr_Participation>0)"
+                  (click)="participate(conference)" >
+            participate
+          </button>
+        </td>
+      </tr>
+  }}
+</table>
