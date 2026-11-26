@@ -1,6 +1,6 @@
-//conference is a DTO class declared on th backend 
-//best practice : interface
-class Conference {
+import { Organizer } from '../data/organizers';
+
+export class Conference {
     id: number;
     title: string;
     description: string;
@@ -9,5 +9,5 @@ class Conference {
     nbr_Max: number;
     nbr_Participation: number;
     date: string;
-
+    organizers: Organizer[];
 }

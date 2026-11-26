@@ -32,5 +32,15 @@
           </button>
         </td>
       </tr>
+      <tr class="organizers-row">
+      <td colspan="6">
+        <strong>Organisée par :</strong>
+        @for (org of conference.organizers; track org.id) {
+          <span>{{ org.name }}@if (!$last) {, }</span>
+        } @empty {
+          <span>Aucun organisateur</span>
+        }
+      </td>
+    </tr>
   }}
 </table>
